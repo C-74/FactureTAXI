@@ -1,0 +1,20 @@
+# Build folders
+bin/
+obj/
+
+# Visual Studio local files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Database files (Contains sensitive customer info, IBAN, and history)
+*.db
+*.db-shm
+*.db-wal
+FactureTAXI.db
+
+# Generated PDFs and reports
+*.pdf
+publish/

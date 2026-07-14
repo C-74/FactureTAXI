@@ -1,0 +1,328 @@
+<UserControl x:Class="FactureTAXI.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FactureTAXI.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="700" d:DesignWidth="1000" Padding="25">
+    
+    <Grid Background="#F8FAFC">
+        <TabControl TabStripPlacement="Top" BorderBrush="#E2E8F0" Background="White">
+            <TabControl.Resources>
+                <Style TargetType="TabItem">
+                    <Setter Property="HeaderTemplate">
+                        <Setter.Value>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Margin="15,6"/>
+                            </DataTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="FontSize" Value="14"/>
+                    <Setter Property="Foreground" Value="#64748B"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Foreground" Value="#3B5F7F"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </TabControl.Resources>
+
+            <!-- TAB 1: COMPANY PROFILE -->
+            <TabItem Header="Profil Transporteur">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+                    <Grid MaxWidth="700" HorizontalAlignment="Left">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Margin="0,0,0,15">
+                            <TextBlock Text="Configuration de l'Entreprise" FontSize="18" FontWeight="Bold" Foreground="#3B5F7F"/>
+                            <TextBlock Text="Ces informations s'afficheront sur vos factures et fiches de courses" FontSize="12" Foreground="#64748B"/>
+                        </StackPanel>
+
+                        <!-- Identity -->
+                        <GroupBox Header="Identité" Grid.Row="1" Margin="0,0,0,15" Padding="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Margin="0,0,10,10">
+                                    <TextBlock Text="Nom commercial *" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding CompanyNom, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Margin="0,0,0,10">
+                                    <TextBlock Text="N° SIRET *" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding CompanySiret, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,10">
+                                    <TextBlock Text="Adresse (Complète avec Code Postal et Ville) *" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding CompanyAdresse, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="60" Padding="8,5" Background="White"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Margin="0,0,10,10">
+                                    <TextBlock Text="Téléphone" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding CompanyTelephone, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,0,10">
+                                    <TextBlock Text="Email" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding CompanyEmail, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0,0,0,10">
+                                    <TextBlock Text="Chemin du logo (Image JPEG/PNG)" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding CompanyLogoPath, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- Bank Details -->
+                        <GroupBox Header="Coordonnées Bancaires" Grid.Row="2" Margin="0,0,0,20" Padding="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Margin="0,0,10,10">
+                                    <TextBlock Text="IBAN *" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding CompanyIban, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Margin="0,0,0,10">
+                                    <TextBlock Text="Code BIC *" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding CompanyBic, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                </StackPanel>
+                            </Grid>
+                        </GroupBox>
+
+                        <!-- Save button -->
+                        <Button Grid.Row="3" Command="{Binding SaveCompanySettingsCommand}" Content="Enregistrer les réglages"
+                                Background="#3B5F7F" Foreground="White" BorderThickness="0" Padding="20,10" FontWeight="Bold" Cursor="Hand" HorizontalAlignment="Left">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="4"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 2: CLIENT DIRECTORY -->
+            <TabItem Header="Annuaire Clients">
+                <Grid Margin="15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Client List -->
+                    <Border BorderBrush="#F1F5F9" BorderThickness="0,0,1,0" Padding="0,0,15,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Button Command="{Binding NewClientCommand}" Content="+ Nouveau Client"
+                                    Background="#E2E8F0" Foreground="#3B5F7F" BorderThickness="0" Padding="8,6" FontWeight="SemiBold" Cursor="Hand" Margin="0,0,0,15">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="4"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+
+                            <ListBox Grid.Row="1" ItemsSource="{Binding Clients}" SelectedItem="{Binding SelectedClient}" DisplayMemberPath="Nom"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Client Editor Form -->
+                    <ScrollViewer Grid.Column="1" Padding="15,0,0,0" VerticalScrollBarVisibility="Auto">
+                        <Grid MaxWidth="600" HorizontalAlignment="Left">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Fiche Client" FontSize="16" FontWeight="Bold" Foreground="#3B5F7F" Margin="0,0,0,15"/>
+
+                            <StackPanel Grid.Row="1" IsEnabled="{Binding IsEditingClient}">
+                                <StackPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Nom / Raison Sociale *" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding ClientNom, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Adresse de Facturation" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding ClientAdresse, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="50" Padding="8,5" Background="White"/>
+                                </StackPanel>
+
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Téléphone" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                        <TextBox Text="{Binding ClientTelephone, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="Email" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                        <TextBox Text="{Binding ClientEmail, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <GroupBox Header="Champs Facturation / Administration" Margin="0,10,0,15" Padding="10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Margin="0,0,10,0">
+                                            <TextBlock Text="SIRET" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                            <TextBox Text="{Binding ClientSiret, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                            <TextBlock Text="Code Engagement" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                            <TextBox Text="{Binding ClientCodeEngagement, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="Code Service" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                            <TextBox Text="{Binding ClientCodeService, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </GroupBox>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0" IsEnabled="{Binding IsEditingClient}">
+                                <Button Command="{Binding SaveClientCommand}" Content="Enregistrer" Background="#3B5F7F" Foreground="White" BorderThickness="0" Padding="15,8" FontWeight="SemiBold" Cursor="Hand" Margin="0,0,10,0">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="4"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                                <Button Command="{Binding DeleteClientCommand}" Content="Supprimer" Background="#EF4444" Foreground="White" BorderThickness="0" Padding="15,8" FontWeight="SemiBold" Cursor="Hand">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="4"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 3: SERVICES CATALOG -->
+            <TabItem Header="Catalogue Services">
+                <Grid Margin="15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Products List -->
+                    <Border BorderBrush="#F1F5F9" BorderThickness="0,0,1,0" Padding="0,0,15,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Button Command="{Binding NewProduitCommand}" Content="+ Nouveau Service"
+                                    Background="#E2E8F0" Foreground="#3B5F7F" BorderThickness="0" Padding="8,6" FontWeight="SemiBold" Cursor="Hand" Margin="0,0,0,15">
+                                <Button.Resources>
+                                    <Style TargetType="Border">
+                                        <Setter Property="CornerRadius" Value="4"/>
+                                    </Style>
+                                </Button.Resources>
+                            </Button>
+
+                            <ListBox Grid.Row="1" ItemsSource="{Binding Produits}" SelectedItem="{Binding SelectedProduit}" DisplayMemberPath="Libelle"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Product Editor Form -->
+                    <ScrollViewer Grid.Column="1" Padding="15,0,0,0" VerticalScrollBarVisibility="Auto">
+                        <Grid MaxWidth="600" HorizontalAlignment="Left">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Text="Fiche Service / Produit" FontSize="16" FontWeight="Bold" Foreground="#3B5F7F" Margin="0,0,0,15"/>
+
+                            <StackPanel Grid.Row="1" IsEnabled="{Binding IsEditingProduit}">
+                                <StackPanel Margin="0,0,0,10">
+                                    <TextBlock Text="Désignation / Libellé *" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                    <TextBox Text="{Binding ProduitLibelle, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                </StackPanel>
+
+                                <Grid Margin="0,0,0,15">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="Prix Unitaire H.T. (€) *" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                        <TextBox Text="{Binding ProduitPrixUnitaire, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="Taux de TVA (%)" Margin="0,0,0,5" FontWeight="SemiBold" Foreground="#475569"/>
+                                        <TextBox Text="{Binding ProduitTauxTva, UpdateSourceTrigger=PropertyChanged}" Padding="8,5" Background="White"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0" IsEnabled="{Binding IsEditingProduit}">
+                                <Button Command="{Binding SaveProduitCommand}" Content="Enregistrer" Background="#3B5F7F" Foreground="White" BorderThickness="0" Padding="15,8" FontWeight="SemiBold" Cursor="Hand" Margin="0,0,10,0">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="4"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                                <Button Command="{Binding DeleteProduitCommand}" Content="Supprimer" Background="#EF4444" Foreground="White" BorderThickness="0" Padding="15,8" FontWeight="SemiBold" Cursor="Hand">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="4"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>
